@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Tập Viết Lại Câu Tiếng Anh (Sentence Transformation)</title>
+    <style>
+        /* Biến màu & Thiết kế hệ thống (Theme dịu mắt, hiện đại) */
+        :root {
+            --bg-main: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --primary-light: #e0f2fe;
+            --teal: #14b8a6;
+            --teal-dark: #0d9488;
+            --success: #10b981;
+            --success-bg: #ecfdf5;
+            --success-border: #a7f3d0;
+            --danger: #ef4444;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+            --warning: #f59e0b;
+            --warning-bg: #fffbeb;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+            --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.08);
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 3rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+            color: #ffffff;
+            padding: 1.75rem 1rem 2.75rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        header h1 {
+            font-size: clamp(1.4rem, 3.5vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.4rem;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.92;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Thanh nhập tên người chơi & nút Bảng xếp hạng trong header */
+        .player-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-top: 1.1rem;
+        }
+
+        .player-input-wrap {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            padding: 0.25rem 0.85rem;
+            backdrop-filter: blur(6px);
+        }
+
+        .player-input-wrap span {
+            font-size: 0.95rem;
+            margin-right: 0.4rem;
+        }
+
+        .player-input {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            width: 170px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .player-input::placeholder {
+            color: rgba(255, 255, 255, 0.78);
+            font-weight: 500;
+        }
+
+        .btn-leaderboard {
+            background: #f59e0b;
+            color: #0f172a;
+            border: none;
+            padding: 0.48rem 1rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+            transition: var(--transition);
+        }
+
+        .btn-leaderboard:hover {
+            background: #fbbf24;
+            transform: translateY(-1px);
+        }
+
+        .timer-pill {
+            background: rgba(15, 23, 42, 0.25);
+            color: #ffffff;
+            padding: 0.42rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Container chính */
+        .container {
+            max-width: 920px;
+            margin: -1.75rem auto 0;
+            padding: 0 1rem;
+        }
+
+        /* Thanh thống kê (Stats Bar) */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 0.9rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1.2;
+        }
+
+        .stat-card.success .stat-value { color: var(--success); }
+        .stat-card.danger .stat-value { color: var(--danger); }
+        .stat-card.streak .stat-value { color: var(--warning); }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-top: 0.2rem;
+        }
+
+        /* Card điều khiển (Lọc chủ đề & Nút chức năng) */
+        .control-panel {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.15rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            margin-bottom: 1.25rem;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tab-btn {
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-color: #bae6fd;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(14, 165, 233, 0.35);
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .tool-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-teal {
+            background: var(--teal);
+            color: white;
+        }
+        .btn-teal:hover:not(:disabled) {
+            background: var(--teal-dark);
+        }
+
+        .btn-outline {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border-color: var(--border);
+        }
+        .btn-outline:hover:not(:disabled) {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border-color: #cbd5e1;
+        }
+
+        .btn-warning {
+            background: var(--warning-bg);
+            color: #b45309;
+            border-color: #fde68a;
+        }
+        .btn-warning:hover:not(:disabled) {
+            background: #fef3c7;
+        }
+
+        .btn-danger-outline {
+            background: var(--bg-card);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+        .btn-danger-outline:hover:not(:disabled) {
+            background: var(--danger-bg);
+        }
+
+        /* Thanh tiến độ */
+        .progress-wrapper {
+            margin-bottom: 1.25rem;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--teal) 100%);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* Card câu hỏi chính */
+        .question-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            margin-bottom: 1.25rem;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .q-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.28rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .q-number {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .q-prompt {
+            font-size: clamp(1.08rem, 2.5vw, 1.25rem);
+            font-weight: 700;
+            color: var(--text-main);
+            background: var(--bg-subtle);
+            padding: 1.1rem 1.25rem;
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary);
+            margin-bottom: 1.25rem;
+        }
+
+        .starter-hint {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .starter-hint strong {
+            color: var(--primary-dark);
+            background: var(--primary-light);
+            padding: 0.12rem 0.5rem;
+            border-radius: 6px;
+        }
+
+        /* Ô nhập câu trả lời */
+        .answer-input {
+            width: 100%;
+            min-height: 82px;
+            padding: 0.9rem 1rem;
+            font-size: 1.05rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background: #ffffff;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            resize: vertical;
+            transition: var(--transition);
+            margin-bottom: 1rem;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+        }
+
+        .answer-input.is-correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+        }
+
+        .answer-input.is-wrong {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+        }
+
+        .hint-box {
+            display: none;
+            background: var(--warning-bg);
+            border: 1px solid #fde68a;
+            color: #92400e;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .hint-box.show {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .action-left, .action-right {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* Khu vực phản hồi (Feedback) */
+        .feedback-box {
+            display: none;
+            margin-top: 1.25rem;
+            padding: 1.2rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            animation: fadeIn 0.25s ease;
+        }
+
+        .feedback-box.show { display: block; }
+        .feedback-box.correct {
+            background: var(--success-bg);
+            border-color: var(--success-border);
+        }
+        .feedback-box.wrong {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+        }
+
+        .feedback-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .feedback-box.correct .feedback-title { color: #047857; }
+        .feedback-box.wrong .feedback-title { color: #b91c1c; }
+
+        /* So sánh lỗi sai trực quan (Diff) */
+        .diff-section {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.85rem 1rem;
+            margin-bottom: 0.85rem;
+            font-size: 0.96rem;
+        }
+
+        .diff-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .diff-word {
+            display: inline-block;
+            padding: 0.05rem 0.25rem;
+            border-radius: 4px;
+            margin: 0.08rem 0.1rem;
+        }
+
+        .diff-ok {
+            color: #065f46;
+            background: #d1fae5;
+        }
+
+        .diff-del {
+            color: #991b1b;
+            background: #fee2e2;
+            text-decoration: line-through;
+            font-weight: 600;
+        }
+
+        .diff-ins {
+            color: #0c4a6e;
+            background: #bae6fd;
+            font-weight: 700;
+            border-bottom: 2px solid #0284c7;
+        }
+
+        .accepted-list {
+            margin: 0.5rem 0 0.75rem 1.25rem;
+            font-size: 0.94rem;
+            color: var(--text-main);
+        }
+
+        .accepted-list li {
+            margin-bottom: 0.25rem;
+        }
+
+        .explanation {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            padding-top: 0.65rem;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        /* Lưới điều hướng câu hỏi (Question Navigator) */
+        .nav-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.2rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .q-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+            gap: 0.45rem;
+        }
+
+        .q-dot {
+            height: 36px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .q-dot:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+
+        .q-dot.active {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .q-dot.correct {
+            background: var(--success);
+            border-color: var(--success);
+            color: #ffffff;
+        }
+
+        .q-dot.wrong {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #ffffff;
+        }
+
+        /* Phím tắt chú thích */
+        .shortcuts-note {
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-top: 1.25rem;
+        }
+
+        kbd {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-bottom-width: 2px;
+            border-radius: 5px;
+            padding: 0.1rem 0.4rem;
+            font-size: 0.78rem;
+            font-family: inherit;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Trạng thái trống */
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state .emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Toast thông báo (thay cho alert) */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 0.75rem 1.2rem;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: var(--transition);
+            z-index: 100;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal xác nhận reset */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 200;
+        }
+        .modal-backdrop.show { display: flex; }
+        .modal {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            max-width: 400px;
+            width: 100%;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+        .modal h3 { margin-bottom: 0.5rem; font-size: 1.15rem; }
+        .modal p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+        .modal-actions { display: flex; justify-content: center; gap: 0.75rem; }
+
+        /* Modal Bảng xếp hạng */
+        .modal-lb {
+            max-width: 660px;
+            width: 100%;
+            text-align: left;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lb-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .lb-header h3 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .lb-status {
+            font-size: 0.82rem;
+            padding: 0.45rem 0.75rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .lb-status.online {
+            background: var(--success-bg);
+            color: #065f46;
+            border: 1px solid var(--success-border);
+        }
+
+        .lb-status.offline {
+            background: var(--warning-bg);
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .lb-table-wrap {
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            max-height: 50vh;
+        }
+
+        .lb-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .lb-table th, .lb-table td {
+            padding: 0.65rem 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .lb-table th {
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+        }
+
+        .lb-table tr:last-child td { border-bottom: none; }
+        .lb-table tr.me { background: var(--primary-light); font-weight: 700; }
+        .lb-rank { font-weight: 800; width: 54px; text-align: center !important; }
+        .lb-score { font-weight: 800; color: var(--primary-dark); }
+
+        .btn-close {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .btn-close:hover { background: var(--danger-bg); color: var(--danger); }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .question-card { padding: 1.25rem; }
+            .action-row { flex-direction: column; align-items: stretch; }
+            .action-left, .action-right { width: 100%; }
+            .action-left .btn, .action-right .btn { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>✍️ Luyện Viết Lại Câu Tiếng Anh</h1>
+        <p>Chấm điểm linh hoạt • Chấp nhận mọi cách viết tương đương • Bảng xếp hạng trực tuyến</p>
+        <div class="player-bar">
+            <div class="player-input-wrap" title="Nhập tên của bạn để lưu điểm lên Bảng xếp hạng">
+                <span>👤</span>
+                <input type="text" id="playerNameInput" class="player-input" placeholder="Nhập tên của bạn..." maxlength="24">
+            </div>
+            <div class="timer-pill" id="timerDisplay">⏱️ 00:00</div>
+            <button class="btn-leaderboard" id="btnOpenLeaderboard">🏆 Bảng xếp hạng</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Thống kê điểm số -->
+        <section class="stats-grid" aria-label="Thống kê luyện tập">
+            <div class="stat-card">
+                <div class="stat-value" id="statDone">0/40</div>
+                <div class="stat-label">Đã làm</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-value" id="statCorrect">0</div>
+                <div class="stat-label">Câu đúng</div>
+            </div>
+            <div class="stat-card danger">
+                <div class="stat-value" id="statWrong">0</div>
+                <div class="stat-label">Câu sai</div>
+            </div>
+            <div class="stat-card streak">
+                <div class="stat-value" id="statStreak">0 🔥</div>
+                <div class="stat-label">Chuỗi đúng</div>
+            </div>
+        </section>
+
+        <!-- Bộ lọc chủ đề & Công cụ -->
+        <section class="control-panel">
+            <div class="tabs" id="topicTabs">
+                <button class="tab-btn active" data-topic="all">Tất cả (40)</button>
+                <button class="tab-btn" data-topic="conditional">Conditional & Wish (9)</button>
+                <button class="tab-btn" data-topic="comparison">Comparison (12)</button>
+                <button class="tab-btn" data-topic="connectors">Connectors & Structures (10)</button>
+                <button class="tab-btn" data-topic="relative">Relative Clauses (9)</button>
+            </div>
+            <div class="toolbar">
+                <div class="tool-group">
+                    <button class="btn btn-outline" id="btnShuffle">🔀 Trộn thứ tự</button>
+                    <button class="btn btn-warning" id="btnRetryWrong">🎯 Làm lại câu sai (<span id="wrongBadge">0</span>)</button>
+                </div>
+                <div class="tool-group">
+                    <button class="btn btn-teal" id="btnSubmitScore">📤 Nộp điểm lên BXH</button>
+                    <button class="btn btn-outline" id="btnSound">🔊 Âm thanh: Bật</button>
+                    <button class="btn btn-danger-outline" id="btnReset">🔄 Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Thanh tiến độ -->
+        <section class="progress-wrapper">
+            <div class="progress-info">
+                <span id="progressLabel">Tiến độ chủ đề hiện tại</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </section>
+
+        <!-- Card Câu hỏi -->
+        <section class="question-card" id="questionCard">
+            <div class="q-meta">
+                <span class="badge" id="qTopicBadge">Chủ đề</span>
+                <span class="q-number" id="qNumber">Câu 1 / 40</span>
+            </div>
+
+            <div class="q-prompt" id="qPrompt">Đang tải câu hỏi...</div>
+
+            <div class="starter-hint" id="starterRow">
+                <span>Bắt đầu bằng:</span>
+                <strong id="qStarter"></strong>
+            </div>
+
+            <textarea
+                id="answerInput"
+                class="answer-input"
+                placeholder="Nhập câu trả lời của bạn vào đây... (Nhấn Enter để kiểm tra)"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+            ></textarea>
+
+            <div class="hint-box" id="hintBox"></div>
+
+            <div class="action-row">
+                <div class="action-left">
+                    <button class="btn btn-primary" id="btnCheck">✅ Kiểm tra</button>
+                    <button class="btn btn-outline" id="btnHint">💡 Gợi ý</button>
+                </div>
+                <div class="action-right">
+                    <button class="btn btn-outline" id="btnPrev">⬅️ Trước</button>
+                    <button class="btn btn-teal" id="btnNext">Tiếp theo ➡️</button>
+                </div>
+            </div>
+
+            <!-- Hộp kết quả & giải thích -->
+            <div class="feedback-box" id="feedbackBox">
+                <div class="feedback-title" id="feedbackTitle"></div>
+                <div class="diff-section" id="diffSection" style="display:none;"></div>
+                <div id="acceptedWrapper">
+                    <div class="diff-label">Các cách viết đúng được chấp nhận:</div>
+                    <ul class="accepted-list" id="acceptedList"></ul>
+                </div>
+                <div class="explanation" id="explanationText"></div>
+            </div>
+        </section>
+
+        <!-- Trạng thái khi không có câu sai -->
+        <section class="question-card empty-state" id="emptyState" style="display:none;">
+            <div class="emoji">🎉</div>
+            <h3>Tuyệt vời! Bạn không còn câu sai nào!</h3>
+            <p style="margin: 0.4rem 0 1.2rem;">Hãy chuyển về tab <strong>Tất cả (40)</strong> để tiếp tục luyện tập nhé.</p>
+            <button class="btn btn-primary" id="btnBackAll">Quay lại Tất cả câu hỏi</button>
+        </section>
+
+        <!-- Lưới chọn nhanh câu hỏi -->
+        <section class="nav-card">
+            <div class="nav-header">
+                <span>Chọn nhanh câu hỏi</span>
+                <span style="font-weight:500; font-size:0.8rem;">🟩 Đúng &nbsp; 🟥 Sai &nbsp; ⬜ Chưa làm</span>
+            </div>
+            <div class="q-grid" id="qGrid"></div>
+        </section>
+
+        <div class="shortcuts-note">
+            Mẹo phím tắt: Nhấn <kbd>Enter</kbd> để kiểm tra đáp án • Nhấn <kbd>Enter</kbd> lần nữa để sang câu tiếp theo
+        </div>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Modal xác nhận Reset -->
+    <div class="modal-backdrop" id="resetModal">
+        <div class="modal">
+            <h3>🔄 Đặt lại toàn bộ tiến trình?</h3>
+            <p>Toàn bộ lịch sử câu đúng, câu sai và chuỗi đúng (streak) đã lưu sẽ được xóa để bạn bắt đầu lại từ đầu.</p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="btnCancelReset">Hủy</button>
+                <button class="btn btn-primary" style="background:var(--danger);" id="btnConfirmReset">Xác nhận Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bảng xếp hạng (Leaderboard) -->
+    <div class="modal-backdrop" id="leaderboardModal">
+        <div class="modal modal-lb">
+            <div class="lb-header">
+                <h3>🏆 Bảng Xếp Hạng Top 20</h3>
+                <button class="btn-close" id="btnCloseLeaderboard" aria-label="Đóng">✕</button>
+            </div>
+            <div class="lb-status offline" id="lbStatus">Đang kết nối Google Sheets...</div>
+            <div class="lb-table-wrap">
+                <table class="lb-table">
+                    <thead>
+                        <tr>
+                            <th class="lb-rank">#</th>
+                            <th>Tên</th>
+                            <th>Điểm</th>
+                            <th>Chính xác</th>
+                            <th>Thời gian</th>
+                            <th>Chủ đề</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lbTableBody">
+                        <tr><td colspan="6" style="text-align:center; color:var(--text-light); padding:1.5rem;">Chưa có dữ liệu bảng xếp hạng.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        /* =====================================================================
+           0. KẾT NỐI GOOGLE APPS SCRIPT / GOOGLE SHEETS
+           Khớp với Code.gs hiện tại:
+             GET  /exec -> trả về trực tiếp mảng [{ name, score, total, ... }]
+             POST /exec -> nhận JSON trong e.postData.contents và trả { status:"ok" }
+           Gửi POST bằng text/plain để tránh CORS preflight của application/json.
+        ===================================================================== */
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby324YcBtIU6I0VfpBXIrDtN_sO9w4tC1R9Qx9rSwBNbcFrSmCpV8zXXVdLFi7RDkleag/exec";
+
+        let isOnlineLeaderboard = false;
+        let leaderboardEntries = [];
+
+        function sortLeaderboardRows(rows) {
+            return [...rows].sort((a, b) => {
+                if ((Number(b.score) || 0) !== (Number(a.score) || 0)) {
+                    return (Number(b.score) || 0) - (Number(a.score) || 0);
+                }
+                if ((Number(b.accuracy) || 0) !== (Number(a.accuracy) || 0)) {
+                    return (Number(b.accuracy) || 0) - (Number(a.accuracy) || 0);
+                }
+                return (Number(a.elapsedSeconds) || 999999) - (Number(b.elapsedSeconds) || 999999);
+            }).slice(0, 20);
+        }
+
+        async function readApiResponse(response) {
+            const rawText = await response.text();
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: ${rawText.slice(0, 180)}`);
+            }
+            let payload;
+            try {
+                payload = JSON.parse(rawText);
+            } catch (_) {
+                throw new Error("Google Apps Script không trả về JSON hợp lệ.");
+            }
+            if (payload && (payload.success === false || payload.status === "error" || payload.error)) {
+                throw new Error(payload.message || payload.error || "Google Apps Script báo lỗi.");
+            }
+            return payload;
+        }
+
+        function extractLeaderboardRows(payload) {
+            if (Array.isArray(payload)) return payload;
+            if (payload && Array.isArray(payload.leaderboard)) return payload.leaderboard;
+            if (payload && Array.isArray(payload.entries)) return payload.entries;
+            if (payload && Array.isArray(payload.data)) return payload.data;
+            throw new Error("Dữ liệu BXH trả về không đúng định dạng. Cần một mảng hoặc { data: [...] }.");
+        }
+
+        async function fetchOnlineLeaderboard() {
+            // doGet() hiện tại không cần tham số action; chỉ thêm timestamp để tránh cache.
+            const url = new URL(GOOGLE_SCRIPT_URL);
+            url.searchParams.set("_", String(Date.now()));
+
+            const response = await fetch(url.toString(), {
+                method: "GET",
+                cache: "no-store",
+                redirect: "follow"
+            });
+            const payload = await readApiResponse(response);
+            leaderboardEntries = sortLeaderboardRows(extractLeaderboardRows(payload));
+            isOnlineLeaderboard = true;
+
+            const statusEl = document.getElementById("lbStatus");
+            statusEl.className = "lb-status online";
+            statusEl.textContent = "🟢 Đã kết nối Google Sheets (dữ liệu được tải trực tiếp)";
+            renderLeaderboardTable();
+        }
+
+        async function initLeaderboard() {
+            const statusEl = document.getElementById("lbStatus");
+            statusEl.className = "lb-status offline";
+            statusEl.textContent = "⏳ Đang kết nối Google Sheets...";
+            loadLocalLeaderboard();
+
+            try {
+                await fetchOnlineLeaderboard();
+            } catch (e) {
+                console.warn("Không tải được BXH Google Sheets:", e);
+                isOnlineLeaderboard = false;
+                statusEl.className = "lb-status offline";
+                statusEl.textContent = "⚠️ Chưa tải được BXH Online. Đang hiển thị dữ liệu lưu trên máy này.";
+                loadLocalLeaderboard();
+            }
+        }
+
+        function loadLocalLeaderboard() {
+            try {
+                const raw = localStorage.getItem("st_local_leaderboard_v1");
+                const rows = raw ? JSON.parse(raw) : [];
+                leaderboardEntries = sortLeaderboardRows(Array.isArray(rows) ? rows : []);
+                renderLeaderboardTable();
+            } catch (e) {
+                leaderboardEntries = [];
+                renderLeaderboardTable();
+            }
+        }
+
+        function saveLocalLeaderboardEntry(entry) {
+            const existing = Array.isArray(leaderboardEntries) ? leaderboardEntries : [];
+            leaderboardEntries = sortLeaderboardRows([...existing, entry]);
+            try {
+                localStorage.setItem("st_local_leaderboard_v1", JSON.stringify(leaderboardEntries));
+            } catch (e) {
+                console.warn("Không thể lưu BXH offline:", e);
+            }
+            renderLeaderboardTable();
+        }
+
+        async function saveLeaderboardEntry(entry) {
+            try {
+                // Code.gs đọc JSON.parse(e.postData.contents), vì vậy gửi JSON dạng text/plain.
+                // Không gửi trường action vì doPost() hiện tại chỉ cần các trường điểm.
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    redirect: "follow",
+                    headers: {
+                        "Content-Type": "text/plain;charset=utf-8"
+                    },
+                    body: JSON.stringify({
+                        name: entry.name,
+                        score: entry.score,
+                        total: entry.total,
+                        accuracy: entry.accuracy,
+                        elapsedSeconds: entry.elapsedSeconds,
+                        topic: entry.topic
+                    })
+                });
+                const result = await readApiResponse(response);
+                if (!result || result.status !== "ok") {
+                    throw new Error("Google Apps Script chưa xác nhận đã lưu điểm (cần phản hồi { status: \"ok\" }).");
+                }
+                isOnlineLeaderboard = true;
+
+                // Tải lại danh sách từ Google Sheets để xác nhận bản ghi vừa nộp.
+                try {
+                    await fetchOnlineLeaderboard();
+                    showToast("🏆 Đã gửi điểm lên Google Sheets!");
+                } catch (refreshError) {
+                    console.warn("Đã gửi điểm nhưng chưa tải lại được BXH:", refreshError);
+                    showToast("✅ Google Sheets đã nhận điểm; chưa tải lại được danh sách BXH.");
+                }
+                return;
+            } catch (e) {
+                console.warn("Không gửi/xác nhận được điểm trên Google Sheets:", e);
+                isOnlineLeaderboard = false;
+                saveLocalLeaderboardEntry(entry);
+                const statusEl = document.getElementById("lbStatus");
+                statusEl.className = "lb-status offline";
+                statusEl.textContent = "⚠️ Chưa xác nhận được kết nối Google Sheets. Điểm đã được lưu dự phòng trên máy này.";
+                showToast("💾 Chưa xác nhận được điểm Online; đã lưu dự phòng trên máy này.");
+            }
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+
+        function renderLeaderboardTable() {
+            const tbody = document.getElementById("lbTableBody");
+            const myName = (state.playerName || "").trim().toLowerCase();
+            if (!leaderboardEntries.length) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-light); padding:1.5rem;">Chưa có dữ liệu. Hãy là người đầu tiên nộp điểm!</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = leaderboardEntries.map((row, idx) => {
+                const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : (idx + 1);
+                const isMe = myName && (row.name || "").trim().toLowerCase() === myName;
+                return `
+                    <tr class="${isMe ? "me" : ""}">
+                        <td class="lb-rank">${medal}</td>
+                        <td>${escapeHtml(row.name || "Ẩn danh")}</td>
+                        <td class="lb-score">${Number(row.score) || 0}/${Number(row.total) || 40}</td>
+                        <td>${Number(row.accuracy) || 0}%</td>
+                        <td>${formatTime(Number(row.elapsedSeconds) || 0)}</td>
+                        <td>${escapeHtml(row.topic || "Tất cả")}</td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        /* =====================================================================
+           1. DỮ LIỆU 40 CÂU HỎI & CÁC ĐÁP ÁN CHẤP NHẬN
+        ===================================================================== */
+        const TOPIC_NAMES = {
+            conditional: "Conditional Clauses & Wish",
+            comparison: "Comparison & Double Comparatives",
+            connectors: "Connectors & Structures",
+            relative: "Relative Clauses"
+        };
+
+        const QUESTIONS = [
+            // Phần 1: Conditional Clauses & Wish (9 câu)
+            {
+                id: 1, topic: "conditional",
+                prompt: "Tommy doesn't have enough money so he can't travel abroad.",
+                starter: "If",
+                answers: [
+                    "If Tommy had enough money, he could travel abroad.",
+                    "If Tommy had enough money, he would be able to travel abroad.",
+                    "If Tommy had enough money, he would travel abroad."
+                ],
+                explanation: "Câu điều kiện loại 2 (trái với thực tế hiện tại): If + S + V2/ed, S + could/would + V-bare."
+            },
+            {
+                id: 2, topic: "conditional",
+                prompt: "I don't drive too close to the animals on safari. They don't get scared.",
+                starter: "If",
+                answers: [
+                    "If I drove too close to the animals on safari, they would get scared.",
+                    "If I drove too close to the animals on safari, they might get scared."
+                ],
+                explanation: "Câu điều kiện loại 2 giả định điều trái ngược với thói quen hiện tại."
+            },
+            {
+                id: 3, topic: "conditional",
+                prompt: "I don't drive too close to the animals on safari. They don't get scared.",
+                starter: "Unless",
+                answers: [
+                    "Unless I drive too close to the animals on safari, they don't get scared.",
+                    "Unless I drive too close to the animals on safari, they won't get scared.",
+                    "Unless I drove too close to the animals on safari, they wouldn't get scared."
+                ],
+                explanation: "Unless = If ... not (Trừ khi). Diễn tả sự thật/thói quen (loại 0 hoặc 1, cũng chấp nhận loại 2 nếu lùi thì đồng bộ)."
+            },
+            {
+                id: 4, topic: "conditional",
+                prompt: "If you are not careful, you will cut yourself with that knife.",
+                starter: "Unless",
+                answers: [
+                    "Unless you are careful, you will cut yourself with that knife.",
+                    "Unless you're careful, you'll cut yourself with that knife."
+                ],
+                explanation: "Thay 'If you are not' bằng 'Unless you are', mệnh đề chính giữ nguyên."
+            },
+            {
+                id: 5, topic: "conditional",
+                prompt: "I didn't buy it because I didn't have enough money.",
+                starter: "If",
+                answers: [
+                    "If I had had enough money, I would have bought it.",
+                    "If I'd had enough money, I would've bought it.",
+                    "If I had had enough money, I could have bought it."
+                ],
+                explanation: "Câu điều kiện loại 3 (trái với quá khứ): If + S + had + V3/ed, S + would/could + have + V3/ed."
+            },
+            {
+                id: 6, topic: "conditional",
+                prompt: "Tourists throw litter in this river. The water is polluted.",
+                starter: "If",
+                answers: [
+                    "If tourists didn't throw litter in this river, the water wouldn't be polluted.",
+                    "If tourists did not throw litter in this river, the water would not be polluted.",
+                    "If tourists stopped throwing litter in this river, the water wouldn't be polluted."
+                ],
+                explanation: "Câu điều kiện loại 2 diễn tả giả định trái với sự thật ở hiện tại."
+            },
+            {
+                id: 7, topic: "conditional",
+                prompt: "Tourists throw litter in this river. The water is polluted.",
+                starter: "Unless",
+                answers: [
+                    "Unless tourists stop throwing litter in this river, the water will be polluted.",
+                    "Unless tourists stop throwing litter in this river, the water is polluted.",
+                    "Unless tourists throw litter in this river, the water isn't polluted.",
+                    "Unless tourists throw litter in this river, the water is not polluted.",
+                    "Unless tourists threw litter in this river, the water wouldn't be polluted."
+                ],
+                explanation: "Unless = If ... not. Có thể viết theo hướng 'Trừ khi du khách ngừng xả rác...' hoặc 'Trừ khi du khách xả rác, nước không bị ô nhiễm.'"
+            },
+            {
+                id: 8, topic: "conditional",
+                prompt: "Many young people don't pay enough attention to preserving traditional crafts.",
+                starter: "I wish",
+                answers: [
+                    "I wish many young people paid more attention to preserving traditional crafts.",
+                    "I wish many young people paid enough attention to preserving traditional crafts."
+                ],
+                explanation: "Câu ước ở hiện tại: S + wish + S + V2/ed (lùi thì từ hiện tại đơn về quá khứ đơn)."
+            },
+            {
+                id: 9, topic: "conditional",
+                prompt: "I didn't participate in the clean-up campaign last week, which is a pity.",
+                starter: "I wish",
+                answers: [
+                    "I wish I had participated in the clean-up campaign last week.",
+                    "I wish I'd participated in the clean-up campaign last week."
+                ],
+                explanation: "Câu ước ở quá khứ: S + wish + S + had + V3/ed."
+            },
+
+            // Phần 2: Comparison / Superlative / Double Comparatives (12 câu)
+            {
+                id: 10, topic: "comparison",
+                prompt: "No one in my class is taller than Mark.",
+                starter: "Mark is the",
+                answers: [
+                    "Mark is the tallest student in my class.",
+                    "Mark is the tallest person in my class.",
+                    "Mark is the tallest in my class.",
+                    "Mark is the tallest boy in my class."
+                ],
+                explanation: "Chuyển sang so sánh nhất: the tallest (student/person/boy) in my class."
+            },
+            {
+                id: 11, topic: "comparison",
+                prompt: "Studying abroad is more exciting than studying in your home country.",
+                starter: "Studying in your home country is not as",
+                answers: [
+                    "Studying in your home country is not as exciting as studying abroad."
+                ],
+                explanation: "So sánh không bằng: not as + adj + as."
+            },
+            {
+                id: 12, topic: "comparison",
+                prompt: "As you practice more, you will become more fluent.",
+                starter: "The more",
+                answers: [
+                    "The more you practice, the more fluent you will become.",
+                    "The more you practice, the more fluent you become.",
+                    "The more you practise, the more fluent you will become."
+                ],
+                explanation: "So sánh kép: The more + S + V, the more + adj/adv + S + V."
+            },
+            {
+                id: 13, topic: "comparison",
+                prompt: "I haven't seen a more modern city than this one.",
+                starter: "This is",
+                answers: [
+                    "This is the most modern city I have ever seen.",
+                    "This is the most modern city I've ever seen.",
+                    "This is the most modern city that I have ever seen."
+                ],
+                explanation: "Chuyển từ phủ định + so sánh hơn sang so sánh nhất + hiện tại hoàn thành (ever seen)."
+            },
+            {
+                id: 14, topic: "comparison",
+                prompt: "Life in the countryside is more peaceful than life in the city.",
+                starter: "Life in the city",
+                answers: [
+                    "Life in the city is less peaceful than life in the countryside.",
+                    "Life in the city is not as peaceful as life in the countryside.",
+                    "Life in the city isn't as peaceful as life in the countryside.",
+                    "Life in the city is not so peaceful as life in the countryside."
+                ],
+                explanation: "Có thể dùng 'is less peaceful than' hoặc 'is not as/so peaceful as'."
+            },
+            {
+                id: 15, topic: "comparison",
+                prompt: "Deforestation is more serious than any other environmental issue.",
+                starter: "Deforestation is",
+                answers: [
+                    "Deforestation is the most serious environmental issue."
+                ],
+                explanation: "So sánh nhất với tính từ dài: the most serious environmental issue."
+            },
+            {
+                id: 16, topic: "comparison",
+                prompt: "Elders preserve traditions more passionately than young people.",
+                starter: "Young people don't",
+                answers: [
+                    "Young people don't preserve traditions as passionately as elders.",
+                    "Young people don't preserve traditions so passionately as elders.",
+                    "Young people don't preserve traditions as passionately as elders do."
+                ],
+                explanation: "So sánh không bằng với trạng từ: don't + V + as/so + adv + as."
+            },
+            {
+                id: 17, topic: "comparison",
+                prompt: "Country people live more peacefully than city dwellers.",
+                starter: "City dwellers",
+                answers: [
+                    "City dwellers live less peacefully than country people.",
+                    "City dwellers don't live as peacefully as country people.",
+                    "City dwellers do not live as peacefully as country people.",
+                    "City dwellers don't live so peacefully as country people."
+                ],
+                explanation: "Có thể viết bằng 'live less peacefully than' hoặc 'don't live as/so peacefully as'."
+            },
+            {
+                id: 18, topic: "comparison",
+                prompt: "She spends a lot of time helping others, and she receives a lot of respect from the community.",
+                starter: "The more",
+                answers: [
+                    "The more time she spends helping others, the more respect she receives from the community."
+                ],
+                explanation: "So sánh kép với danh từ không đếm được: The more + N + S + V, the more + N + S + V."
+            },
+            {
+                id: 19, topic: "comparison",
+                prompt: "We cut down more and more forests. The Earth becomes hotter and hotter.",
+                starter: "The more",
+                answers: [
+                    "The more forests we cut down, the hotter the Earth becomes."
+                ],
+                explanation: "So sánh kép: The more forests we cut down, the hotter the Earth becomes."
+            },
+            {
+                id: 20, topic: "comparison",
+                prompt: "We learn more about other cultures. We become more open-minded.",
+                starter: "The more",
+                answers: [
+                    "The more we learn about other cultures, the more open-minded we become."
+                ],
+                explanation: "So sánh kép: The more + S + V, the more + adj + S + V."
+            },
+            {
+                id: 21, topic: "comparison",
+                prompt: "She spends a lot of time playing on her phone, so she has very little time to study.",
+                starter: "The less",
+                answers: [
+                    "The less time she spends on her phone, the more time she has to study.",
+                    "The less time she spends playing on her phone, the more time she has to study."
+                ],
+                explanation: "So sánh kép ngược chiều: The less + N + S + V, the more + N + S + V."
+            },
+
+            // Phần 3: Connectors, Passive & Sentence Structures (10 câu)
+            {
+                id: 22, topic: "connectors",
+                prompt: "He dropped out of school when he was 15. He achieved great success through hard work and dedication. (Although)",
+                starter: "Although",
+                answers: [
+                    "Although he dropped out of school when he was 15, he achieved great success through hard work and dedication.",
+                    "He achieved great success through hard work and dedication although he dropped out of school when he was 15."
+                ],
+                explanation: "Dùng Although nối hai mệnh đề mang nghĩa tương phản."
+            },
+            {
+                id: 23, topic: "connectors",
+                prompt: "Working as a part-time server in a restaurant helps you earn some money. This job also provides you with valuable experience. (not only/ but also)",
+                starter: "Working as a part-time server",
+                answers: [
+                    "Working as a part-time server in a restaurant not only helps you earn some money, but it also provides you with valuable experience.",
+                    "Working as a part-time server in a restaurant not only helps you earn some money but also provides you with valuable experience.",
+                    "Working as a part-time server in a restaurant not only helps you earn some money, but also provides you with valuable experience."
+                ],
+                explanation: "Cấu trúc 'not only + V ... but (it) also + V ...'."
+            },
+            {
+                id: 24, topic: "connectors",
+                prompt: "I don't want to become an accountant. My brother doesn't like this job either. (Neither...nor...)",
+                starter: "Neither",
+                answers: [
+                    "Neither I nor my brother wants to become an accountant.",
+                    "Neither my brother nor I want to become an accountant.",
+                    "Neither my brother nor I wants to become an accountant."
+                ],
+                explanation: "Cấu trúc 'Neither A nor B + V' (động từ chia theo chủ ngữ gần nhất B)."
+            },
+            {
+                id: 25, topic: "connectors",
+                prompt: "My parents say that I can choose to win a place at a university or attend a vocational school. (...either...or)",
+                starter: "My parents say that",
+                answers: [
+                    "My parents say that I can choose to either win a place at a university or attend a vocational school.",
+                    "My parents say that I can either win a place at a university or attend a vocational school."
+                ],
+                explanation: "Cấu trúc 'either + V1 ... or + V2 ...'."
+            },
+            {
+                id: 26, topic: "connectors",
+                prompt: "She is attending Huế University of Medicine and Pharmacy. She wants to be a doctor. (because)",
+                starter: "She is attending",
+                answers: [
+                    "She is attending Huế University of Medicine and Pharmacy because she wants to be a doctor.",
+                    "She is attending Hue University of Medicine and Pharmacy because she wants to be a doctor.",
+                    "Because she wants to be a doctor, she is attending Huế University of Medicine and Pharmacy.",
+                    "Because she wants to be a doctor, she is attending Hue University of Medicine and Pharmacy."
+                ],
+                explanation: "Nối mệnh đề chỉ nguyên nhân bằng 'because'."
+            },
+            {
+                id: 27, topic: "connectors",
+                prompt: "She has a well-paid job. She always works overtime to earn some more money. (so that)",
+                starter: "",
+                answers: [
+                    "She always works overtime so that she can earn some more money.",
+                    "She has a well-paid job, but she always works overtime so that she can earn some more money.",
+                    "Although she has a well-paid job, she always works overtime so that she can earn some more money."
+                ],
+                explanation: "'so that + S + can/will + V' diễn tả mục đích."
+            },
+            {
+                id: 28, topic: "connectors",
+                prompt: "The project manager was very influential. She could easily motivate her team. (...so...that...)",
+                starter: "The project manager",
+                answers: [
+                    "The project manager was so influential that she could easily motivate her team."
+                ],
+                explanation: "Cấu trúc 'so + adj + that + S + V' (quá... đến nỗi mà...)."
+            },
+            {
+                id: 29, topic: "connectors",
+                prompt: "Mr. Lam is an outstanding leader. His team members always look up to him. (...such...that...)",
+                starter: "Mr. Lam",
+                answers: [
+                    "Mr. Lam is such an outstanding leader that his team members always look up to him."
+                ],
+                explanation: "Cấu trúc 'such + (a/an) + adj + N + that + S + V'."
+            },
+            {
+                id: 30, topic: "connectors",
+                prompt: "Many customers enthusiastically embraced the new products. (passive)",
+                starter: "The new products",
+                answers: [
+                    "The new products were enthusiastically embraced by many customers.",
+                    "The new products were embraced enthusiastically by many customers."
+                ],
+                explanation: "Bị động thì quá khứ đơn: S + was/were + (adv) + V3/ed + by O."
+            },
+            {
+                id: 31, topic: "connectors",
+                prompt: "The job is very challenging. My younger brother can't complete it. (...too...to...)",
+                starter: "The job",
+                answers: [
+                    "The job is too challenging for my younger brother to complete."
+                ],
+                explanation: "Cấu trúc 'too + adj + (for sb) + to V' (quá... để ai làm gì)."
+            },
+
+            // Phần 4: Relative Clauses (9 câu)
+            {
+                id: 32, topic: "relative",
+                prompt: "Many families have switched to solar panels. These panels produce clean and renewable energy.",
+                starter: "Many families",
+                answers: [
+                    "Many families have switched to solar panels which produce clean and renewable energy.",
+                    "Many families have switched to solar panels that produce clean and renewable energy."
+                ],
+                explanation: "Mệnh đề quan hệ xác định chỉ vật: dùng 'which' hoặc 'that' thay cho 'These panels'."
+            },
+            {
+                id: 33, topic: "relative",
+                prompt: "The old craftsman taught us how to weave traditional silk. His family has lived in this village for generations.",
+                starter: "The old craftsman",
+                answers: [
+                    "The old craftsman, whose family has lived in this village for generations, taught us how to weave traditional silk.",
+                    "The old craftsman whose family has lived in this village for generations taught us how to weave traditional silk."
+                ],
+                explanation: "Dùng đại từ quan hệ sở hữu 'whose' thay cho 'His'."
+            },
+            {
+                id: 34, topic: "relative",
+                prompt: "Mid-Autumn Festival is a special occasion in Vietnam. Children parade with colorful lanterns during this festival.",
+                starter: "Mid-Autumn Festival",
+                answers: [
+                    "Mid-Autumn Festival is a special occasion in Vietnam, during which children parade with colorful lanterns.",
+                    "Mid-Autumn Festival is a special occasion in Vietnam during which children parade with colorful lanterns.",
+                    "Mid-Autumn Festival is a special occasion in Vietnam, when children parade with colorful lanterns.",
+                    "Mid-Autumn Festival is a special occasion in Vietnam when children parade with colorful lanterns."
+                ],
+                explanation: "Dùng 'during which' hoặc 'when' thay cho 'during this festival'."
+            },
+            {
+                id: 35, topic: "relative",
+                prompt: "Dr. David Hays dedicated his whole life to medical research. Everyone deeply admires him.",
+                starter: "Dr. David Hays",
+                answers: [
+                    "Dr. David Hays, whom everyone deeply admires, dedicated his whole life to medical research.",
+                    "Dr. David Hays, who everyone deeply admires, dedicated his whole life to medical research."
+                ],
+                explanation: "Mệnh đề quan hệ không xác định (tên riêng Dr. David Hays có dấu phẩy), dùng 'whom' (hoặc 'who') thay cho tân ngữ 'him'."
+            },
+            {
+                id: 36, topic: "relative",
+                prompt: "Quan Ho folk singing was recognized as an Intangible Cultural Heritage by UNESCO. It originated in Bac Ninh province.",
+                starter: "Quan Ho folk singing",
+                answers: [
+                    "Quan Ho folk singing, which originated in Bac Ninh province, was recognized as an Intangible Cultural Heritage by UNESCO."
+                ],
+                explanation: "Mệnh đề quan hệ không xác định chỉ vật: đặt giữa 2 dấu phẩy và dùng 'which'."
+            },
+            {
+                id: 37, topic: "relative",
+                prompt: "The young volunteer created a mobile library for rural children. Her story was broadcast on national TV.",
+                starter: "The young volunteer",
+                answers: [
+                    "The young volunteer whose story was broadcast on national TV created a mobile library for rural children.",
+                    "The young volunteer, whose story was broadcast on national TV, created a mobile library for rural children."
+                ],
+                explanation: "Dùng 'whose' thay cho tính từ sở hữu 'Her'."
+            },
+            {
+                id: 38, topic: "relative",
+                prompt: "Hue is an ancient imperial city in central Vietnam. Thousands of tourists flock there every year to explore historical monuments. (where)",
+                starter: "Hue",
+                answers: [
+                    "Hue, where thousands of tourists flock every year to explore historical monuments, is an ancient imperial city in central Vietnam."
+                ],
+                explanation: "Mệnh đề quan hệ không xác định chỉ nơi chốn (tên riêng Hue + dấu phẩy + where)."
+            },
+            {
+                id: 39, topic: "relative",
+                prompt: "All students in our class are aware of the importance of protecting the environment. This contributes to a more sustainable future for everyone. (using non-defining Rel Cl)",
+                starter: "All students",
+                answers: [
+                    "All students in our class are aware of the importance of protecting the environment, which contributes to a more sustainable future for everyone."
+                ],
+                explanation: "Dùng ', which' thay cho cả mệnh đề phía trước (This)."
+            },
+            {
+                id: 40, topic: "relative",
+                prompt: "Our team is working on a project about the negative impact of polluted water on the community's health. Many people support this. (using non-defining Rel Cl)",
+                starter: "Our team",
+                answers: [
+                    "Our team is working on a project about the negative impact of polluted water on the community's health, which many people support."
+                ],
+                explanation: "Dùng ', which' ở cuối câu thay cho tân ngữ 'this' (cả mệnh đề trước)."
+            }
+        ];
+
+        /* =====================================================================
+           2. TRẠNG THÁI ỨNG DỤNG & LOCALSTORAGE
+        ===================================================================== */
+        const STORAGE_KEY = "st_practice_state_v1";
+
+        let state = {
+            results: {},      // { [questionId]: { status: 'correct'|'wrong', userAnswer: '...' } }
+            streak: 0,
+            soundOn: true,
+            playerName: "",
+            elapsedSeconds: 0
+        };
+
+        let timerInterval = null;
+        let currentIndex = 0;
+        let hasCheckedCurrent = false;
+        let activeList = [...QUESTIONS];
+        let currentTopic = "all";
+        let retryWrongMode = false;
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toastEl = document.getElementById("toast");
+            if (!toastEl) return;
+            toastEl.textContent = msg;
+            toastEl.classList.add("show");
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = { ...state, ...parsed };
+                }
+            } catch (e) {
+                console.warn("Không thể đọc localStorage:", e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn("Không thể lưu localStorage:", e);
+            }
+        }
+
+        /* =====================================================================
+           3. ÂM THANH (WEB AUDIO API - OFFLINE 100%)
+        ===================================================================== */
+        let audioCtx = null;
+        function playTone(type) {
+            if (!state.soundOn) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === "correct") {
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else {
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(280, now);
+                    osc.frequency.exponentialRampToValueAtTime(190, now + 0.22);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                }
+            } catch (e) {
+                // Trình duyệt chặn AudioContext
+            }
+        }
+
+        /* =====================================================================
+           4. CHẤM ĐIỂM LINH HOẠT & SO SÁNH TỪ (DIFF)
+        ===================================================================== */
+        const CONTRACTIONS = [
+            [/\bdon't\b/g, "do not"],
+            [/\bdoesn't\b/g, "does not"],
+            [/\bdidn't\b/g, "did not"],
+            [/\bwon't\b/g, "will not"],
+            [/\bwouldn't\b/g, "would not"],
+            [/\bcouldn't\b/g, "could not"],
+            [/\bcan't\b/g, "can not"],
+            [/\bcannot\b/g, "can not"],
+            [/\bisn't\b/g, "is not"],
+            [/\baren't\b/g, "are not"],
+            [/\bwasn't\b/g, "was not"],
+            [/\bweren't\b/g, "were not"],
+            [/\bhaven't\b/g, "have not"],
+            [/\bhasn't\b/g, "has not"],
+            [/\bhadn't\b/g, "had not"],
+            [/\bi'd\b/g, "i had"],
+            [/\byou're\b/g, "you are"],
+            [/\byou'll\b/g, "you will"],
+            [/\bi've\b/g, "i have"],
+            [/\bwould've\b/g, "would have"],
+            [/\bcould've\b/g, "could have"]
+        ];
+
+        function normalizeSentence(str) {
+            let s = (str || "").toLowerCase();
+            // Bỏ dấu tiếng Việt (ví dụ: Huế -> hue) để chấm linh hoạt
+            s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            // Chuẩn hóa dấu nháy cong -> thẳng
+            s = s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+            // Mở rộng dạng viết tắt để so sánh linh hoạt
+            for (const [regex, replacement] of CONTRACTIONS) {
+                s = s.replace(regex, replacement);
+            }
+            // Bỏ dấu phẩy/chấm cuối câu và khoảng trắng thừa
+            s = s.replace(/[.!?]+$/g, "");
+            s = s.replace(/\s+/g, " ").trim();
+            return s;
+        }
+
+        function checkAnswerMatch(userText, acceptedList) {
+            const normUser = normalizeSentence(userText);
+            // Xét cả trường hợp người dùng quên/dư dấu phẩy nhẹ (nhưng vẫn hiển thị đáp án chuẩn)
+            const normUserNoComma = normUser.replace(/,/g, "").replace(/\s+/g, " ").trim();
+
+            for (const ans of acceptedList) {
+                const normAns = normalizeSentence(ans);
+                if (normUser === normAns || normUserNoComma === normAns.replace(/,/g, "").replace(/\s+/g, " ").trim()) {
+                    return { isCorrect: true, matched: ans };
+                }
+            }
+            return { isCorrect: false, matched: acceptedList[0] };
+        }
+
+        // Tìm đáp án mẫu gần giống nhất để so sánh từ
+        function getClosestAnswer(userText, acceptedList) {
+            const userWords = normalizeSentence(userText).split(" ");
+            let best = acceptedList[0];
+            let bestScore = -1;
+            for (const ans of acceptedList) {
+                const ansWords = normalizeSentence(ans).split(" ");
+                const set = new Set(ansWords);
+                let common = 0;
+                userWords.forEach(w => { if (set.has(w)) common++; });
+                if (common > bestScore) {
+                    bestScore = common;
+                    best = ans;
+                }
+            }
+            return best;
+        }
+
+        // Tạo HTML so sánh trực quan từng từ (LCS đơn giản)
+        function buildWordDiffHtml(userText, targetText) {
+            const a = userText.replace(/[.!?]+$/g, "").trim().split(/\s+/).filter(Boolean);
+            const b = targetText.replace(/[.!?]+$/g, "").trim().split(/\s+/).filter(Boolean);
+
+            const m = a.length, n = b.length;
+            const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+
+            for (let i = 1; i <= m; i++) {
+                for (let j = 1; j <= n; j++) {
+                    if (normalizeSentence(a[i - 1]) === normalizeSentence(b[j - 1])) {
+                        dp[i][j] = dp[i - 1][j - 1] + 1;
+                    } else {
+                        dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+                    }
+                }
+            }
+
+            const result = [];
+            let i = m, j = n;
+            while (i > 0 || j > 0) {
+                if (i > 0 && j > 0 && normalizeSentence(a[i - 1]) === normalizeSentence(b[j - 1])) {
+                    result.unshift(`<span class="diff-word diff-ok">${escapeHtml(b[j - 1])}</span>`);
+                    i--; j--;
+                } else if (j > 0 && (i === 0 || dp[i][j - 1] >= dp[i - 1][j])) {
+                    result.unshift(`<span class="diff-word diff-ins">${escapeHtml(b[j - 1])}</span>`);
+                    j--;
+                } else {
+                    result.unshift(`<span class="diff-word diff-del">${escapeHtml(a[i - 1])}</span>`);
+                    i--;
+                }
+            }
+            return result.join(" ");
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/[&<>"']/g, m => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[m]));
+        }
+
+        /* =====================================================================
+           5. CẬP NHẬT GIAO DIỆN (UI RENDERING)
+        ===================================================================== */
+        const el = {
+            statDone: document.getElementById("statDone"),
+            statCorrect: document.getElementById("statCorrect"),
+            statWrong: document.getElementById("statWrong"),
+            statStreak: document.getElementById("statStreak"),
+            wrongBadge: document.getElementById("wrongBadge"),
+            progressLabel: document.getElementById("progressLabel"),
+            progressPercent: document.getElementById("progressPercent"),
+            progressFill: document.getElementById("progressFill"),
+            questionCard: document.getElementById("questionCard"),
+            emptyState: document.getElementById("emptyState"),
+            qTopicBadge: document.getElementById("qTopicBadge"),
+            qNumber: document.getElementById("qNumber"),
+            qPrompt: document.getElementById("qPrompt"),
+            starterRow: document.getElementById("starterRow"),
+            qStarter: document.getElementById("qStarter"),
+            answerInput: document.getElementById("answerInput"),
+            hintBox: document.getElementById("hintBox"),
+            btnCheck: document.getElementById("btnCheck"),
+            btnHint: document.getElementById("btnHint"),
+            btnPrev: document.getElementById("btnPrev"),
+            btnNext: document.getElementById("btnNext"),
+            feedbackBox: document.getElementById("feedbackBox"),
+            feedbackTitle: document.getElementById("feedbackTitle"),
+            diffSection: document.getElementById("diffSection"),
+            acceptedList: document.getElementById("acceptedList"),
+            explanationText: document.getElementById("explanationText"),
+            qGrid: document.getElementById("qGrid"),
+            btnShuffle: document.getElementById("btnShuffle"),
+            btnRetryWrong: document.getElementById("btnRetryWrong"),
+            btnSound: document.getElementById("btnSound"),
+            btnReset: document.getElementById("btnReset"),
+            btnBackAll: document.getElementById("btnBackAll"),
+            resetModal: document.getElementById("resetModal"),
+            btnCancelReset: document.getElementById("btnCancelReset"),
+            btnConfirmReset: document.getElementById("btnConfirmReset"),
+            toast: document.getElementById("toast"),
+            playerNameInput: document.getElementById("playerNameInput"),
+            timerDisplay: document.getElementById("timerDisplay"),
+            btnOpenLeaderboard: document.getElementById("btnOpenLeaderboard"),
+            btnCloseLeaderboard: document.getElementById("btnCloseLeaderboard"),
+            leaderboardModal: document.getElementById("leaderboardModal"),
+            btnSubmitScore: document.getElementById("btnSubmitScore")
+        };
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            el.timerDisplay.textContent = `⏱️ ${formatTime(state.elapsedSeconds || 0)}`;
+            timerInterval = setInterval(() => {
+                state.elapsedSeconds = (state.elapsedSeconds || 0) + 1;
+                el.timerDisplay.textContent = `⏱️ ${formatTime(state.elapsedSeconds)}`;
+            }, 1000);
+        }
+
+        function updateStats() {
+            const values = Object.values(state.results);
+            const done = values.length;
+            const correct = values.filter(v => v.status === "correct").length;
+            const wrong = values.filter(v => v.status === "wrong").length;
+
+            el.statDone.textContent = `${done}/${QUESTIONS.length}`;
+            el.statCorrect.textContent = correct;
+            el.statWrong.textContent = wrong;
+            el.statStreak.textContent = `${state.streak} 🔥`;
+            el.wrongBadge.textContent = wrong;
+            el.btnSound.textContent = state.soundOn ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+
+            // Tiến độ danh sách hiện tại
+            const listDone = activeList.filter(q => state.results[q.id]).length;
+            const pct = activeList.length ? Math.round((listDone / activeList.length) * 100) : 0;
+            el.progressPercent.textContent = `${pct}%`;
+            el.progressFill.style.width = `${pct}%`;
+            el.progressLabel.textContent = retryWrongMode
+                ? "Chế độ: Làm lại các câu sai"
+                : `Tiến độ: ${currentTopic === "all" ? "Tất cả chủ đề" : TOPIC_NAMES[currentTopic]} (${listDone}/${activeList.length})`;
+        }
+
+        function renderGrid() {
+            el.qGrid.innerHTML = "";
+            activeList.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "q-dot";
+                btn.textContent = q.id;
+                const res = state.results[q.id];
+                if (res?.status === "correct") btn.classList.add("correct");
+                if (res?.status === "wrong") btn.classList.add("wrong");
+                if (idx === currentIndex) btn.classList.add("active");
+                btn.addEventListener("click", () => {
+                    currentIndex = idx;
+                    renderQuestion();
+                });
+                el.qGrid.appendChild(btn);
+            });
+        }
+
+        function renderQuestion() {
+            updateStats();
+            renderGrid();
+
+            if (activeList.length === 0) {
+                el.questionCard.style.display = "none";
+                el.emptyState.style.display = "block";
+                return;
+            }
+
+            el.questionCard.style.display = "block";
+            el.emptyState.style.display = "none";
+
+            const q = activeList[currentIndex];
+            el.qTopicBadge.textContent = TOPIC_NAMES[q.topic];
+            el.qNumber.textContent = `Câu ${currentIndex + 1} / ${activeList.length} (Mã #${q.id})`;
+            el.qPrompt.textContent = q.prompt;
+
+            if (q.starter) {
+                el.starterRow.style.display = "flex";
+                el.qStarter.textContent = q.starter;
+            } else {
+                el.starterRow.style.display = "none";
+            }
+
+            // Reset input & hint
+            el.hintBox.classList.remove("show");
+            el.hintBox.textContent = "";
+            el.answerInput.classList.remove("is-correct", "is-wrong");
+
+            const saved = state.results[q.id];
+            if (saved) {
+                el.answerInput.value = saved.userAnswer || "";
+                showFeedback(q, saved.status === "correct", saved.userAnswer || "", false);
+                hasCheckedCurrent = true;
+            } else {
+                el.answerInput.value = "";
+                el.feedbackBox.classList.remove("show", "correct", "wrong");
+                hasCheckedCurrent = false;
+            }
+
+            el.btnPrev.disabled = currentIndex === 0;
+            el.btnNext.disabled = currentIndex === activeList.length - 1;
+        }
+
+        function showFeedback(q, isCorrect, userAnswer, playSoundNow = true) {
+            el.feedbackBox.classList.remove("correct", "wrong");
+            el.feedbackBox.classList.add("show", isCorrect ? "correct" : "wrong");
+            el.answerInput.classList.toggle("is-correct", isCorrect);
+            el.answerInput.classList.toggle("is-wrong", !isCorrect);
+
+            if (isCorrect) {
+                el.feedbackTitle.textContent = "🎉 Chính xác! Làm tốt lắm!";
+                el.diffSection.style.display = "none";
+                if (playSoundNow) playTone("correct");
+            } else {
+                el.feedbackTitle.textContent = "😅 Chưa chính xác, xem so sánh bên dưới nhé:";
+                const closest = getClosestAnswer(userAnswer, q.answers);
+                el.diffSection.style.display = "block";
+                el.diffSection.innerHTML = `
+                    <div class="diff-label">So sánh từng từ (gạch đỏ = thừa/sai, xanh dương = thiếu/cần sửa):</div>
+                    <div>${buildWordDiffHtml(userAnswer, closest)}</div>
+                `;
+                if (playSoundNow) playTone("wrong");
+            }
+
+            el.acceptedList.innerHTML = q.answers.map(a => `<li>${escapeHtml(a)}</li>`).join("");
+            el.explanationText.innerHTML = `<strong>💡 Giải thích:</strong> ${escapeHtml(q.explanation)}`;
+        }
+
+        /* =====================================================================
+           6. XỬ LÝ SỰ KIỆN
+        ===================================================================== */
+        function handleCheck() {
+            if (activeList.length === 0) return;
+            const q = activeList[currentIndex];
+            const userText = el.answerInput.value.trim();
+
+            if (!userText) {
+                showToast("Hãy nhập câu trả lời trước khi kiểm tra nhé!");
+                el.answerInput.focus();
+                return;
+            }
+
+            const result = checkAnswerMatch(userText, q.answers);
+            const prevStatus = state.results[q.id]?.status;
+
+            state.results[q.id] = {
+                status: result.isCorrect ? "correct" : "wrong",
+                userAnswer: userText
+            };
+
+            if (result.isCorrect) {
+                if (prevStatus !== "correct") state.streak += 1;
+            } else {
+                state.streak = 0;
+            }
+
+            saveState();
+            hasCheckedCurrent = true;
+            showFeedback(q, result.isCorrect, userText, true);
+            updateStats();
+            renderGrid();
+        }
+
+        function handleNext() {
+            if (currentIndex < activeList.length - 1) {
+                currentIndex++;
+                renderQuestion();
+                el.answerInput.focus();
+            } else {
+                showToast("Bạn đã đi tới câu cuối của danh sách này!");
+            }
+        }
+
+        function handlePrev() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+                el.answerInput.focus();
+            }
+        }
+
+        function applyFilter(topic, isRetry = false) {
+            currentTopic = topic;
+            retryWrongMode = isRetry;
+
+            if (isRetry) {
+                activeList = QUESTIONS.filter(q => state.results[q.id]?.status === "wrong");
+            } else if (topic === "all") {
+                activeList = [...QUESTIONS];
+            } else {
+                activeList = QUESTIONS.filter(q => q.topic === topic);
+            }
+
+            currentIndex = 0;
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.classList.toggle("active", !isRetry && btn.dataset.topic === topic);
+            });
+            renderQuestion();
+        }
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+        }
+
+        // Listeners
+        el.btnCheck.addEventListener("click", handleCheck);
+        el.btnNext.addEventListener("click", handleNext);
+        el.btnPrev.addEventListener("click", handlePrev);
+
+        el.btnHint.addEventListener("click", () => {
+            if (activeList.length === 0) return;
+            const q = activeList[currentIndex];
+            const firstWords = q.answers[0].split(" ").slice(0, 5).join(" ");
+            el.hintBox.innerHTML = `<strong>Gợi ý cấu trúc:</strong> ${escapeHtml(firstWords)} ...<br><em>${escapeHtml(q.explanation)}</em>`;
+            el.hintBox.classList.toggle("show");
+        });
+
+        el.answerInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                if (!hasCheckedCurrent) {
+                    handleCheck();
+                } else {
+                    handleNext();
+                }
+            }
+        });
+
+        el.answerInput.addEventListener("input", () => {
+            hasCheckedCurrent = false;
+        });
+
+        document.getElementById("topicTabs").addEventListener("click", (e) => {
+            const btn = e.target.closest(".tab-btn");
+            if (!btn) return;
+            applyFilter(btn.dataset.topic, false);
+        });
+
+        el.btnShuffle.addEventListener("click", () => {
+            if (activeList.length <= 1) return;
+            shuffleArray(activeList);
+            currentIndex = 0;
+            renderQuestion();
+            showToast("Đã trộn ngẫu nhiên thứ tự câu hỏi!");
+        });
+
+        el.btnRetryWrong.addEventListener("click", () => {
+            applyFilter(currentTopic, true);
+        });
+
+        el.btnBackAll.addEventListener("click", () => {
+            applyFilter("all", false);
+        });
+
+        el.btnSound.addEventListener("click", () => {
+            state.soundOn = !state.soundOn;
+            saveState();
+            updateStats();
+            showToast(state.soundOn ? "Đã bật âm thanh" : "Đã tắt âm thanh");
+        });
+
+        el.btnReset.addEventListener("click", () => el.resetModal.classList.add("show"));
+        el.btnCancelReset.addEventListener("click", () => el.resetModal.classList.remove("show"));
+        el.btnConfirmReset.addEventListener("click", () => {
+            state.results = {};
+            state.streak = 0;
+            state.elapsedSeconds = 0;
+            saveState();
+            el.resetModal.classList.remove("show");
+            el.timerDisplay.textContent = "⏱️ 00:00";
+            applyFilter("all", false);
+            showToast("Đã đặt lại toàn bộ tiến trình!");
+        });
+
+        // Lưu tên người chơi
+        el.playerNameInput.addEventListener("input", () => {
+            state.playerName = el.playerNameInput.value.trim();
+            saveState();
+        });
+
+        // Mở / Đóng Bảng xếp hạng
+        el.btnOpenLeaderboard.addEventListener("click", async () => {
+            el.leaderboardModal.classList.add("show");
+            renderLeaderboardTable();
+            try {
+                await fetchOnlineLeaderboard();
+            } catch (e) {
+                console.warn("Không thể làm mới BXH:", e);
+            }
+        });
+        el.btnCloseLeaderboard.addEventListener("click", () => {
+            el.leaderboardModal.classList.remove("show");
+        });
+        el.leaderboardModal.addEventListener("click", (e) => {
+            if (e.target === el.leaderboardModal) el.leaderboardModal.classList.remove("show");
+        });
+
+        // Nộp điểm lên Bảng xếp hạng
+        el.btnSubmitScore.addEventListener("click", async () => {
+            const name = (el.playerNameInput.value || "").trim();
+            if (!name) {
+                showToast("Vui lòng nhập tên của bạn ở thanh trên cùng trước khi nộp điểm!");
+                el.playerNameInput.focus();
+                return;
+            }
+            const doneList = Object.values(state.results);
+            if (doneList.length === 0) {
+                showToast("Hãy làm ít nhất 1 câu trước khi nộp điểm nhé!");
+                return;
+            }
+            const score = doneList.filter(v => v.status === "correct").length;
+            const total = QUESTIONS.length;
+            const accuracy = Math.round((score / total) * 100);
+            state.playerName = name;
+            saveState();
+
+            await saveLeaderboardEntry({
+                name,
+                score,
+                total,
+                accuracy,
+                elapsedSeconds: state.elapsedSeconds || 0,
+                topic: currentTopic === "all" ? "Tất cả (40)" : TOPIC_NAMES[currentTopic]
+            });
+            el.leaderboardModal.classList.add("show");
+        });
+
+        // Khởi động ứng dụng
+        loadState();
+        el.playerNameInput.value = state.playerName || "";
+        startTimer();
+        renderQuestion();
+        initLeaderboard();
+    </script>
+</body>
+</html>
